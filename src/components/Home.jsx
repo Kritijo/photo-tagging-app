@@ -1,6 +1,6 @@
 import heroImg from "../assets/hero.jpeg";
-import illus from "../assets/illus.jpeg";
 import { Link } from "react-router-dom";
+import puzzles from "../utils/puzzles";
 
 function Heading() {
   return (
@@ -37,14 +37,17 @@ function Hero() {
   );
 }
 
-function PuzzleCard() {
+function PuzzleCard({ puzzleId, imageUrl, title }) {
   return (
     <div className="bg-[#D9D9D9] rounded-3xl shadow-lg flex flex-col items-center hover:shadow-2xl transition-shadow duration-300">
       <div className="flex-1">
-        <img src={illus} className="rounded-t-3xl" />
+        <img src={imageUrl} className="rounded-t-3xl" />
+        <h3 className="text-lg font-semibold font-josefin text-center p-1 bg-[#8092c0]">
+          {title}
+        </h3>
       </div>
       <div className="p-4">
-        <Link to="/game">
+        <Link to={`/game/${puzzleId}`}>
           <button className="bg-[#A9BCED] font-josefin text-lg rounded-3xl w-full py-2 px-10 cursor-pointer shadow-md hover:bg-[#8FA9D0] transition-colors duration-300">
             Start
           </button>
@@ -61,9 +64,14 @@ function Puzzles() {
         Puzzles
       </h2>
       <div className="grid m-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-12">
-        <PuzzleCard />
-        <PuzzleCard />
-        <PuzzleCard />
+        {puzzles.map((puzzle) => (
+          <PuzzleCard
+            key={puzzle.id}
+            puzzleId={puzzle.id}
+            imageUrl={puzzle.imageUrl}
+            title={puzzle.title}
+          />
+        ))}
       </div>
     </div>
   );

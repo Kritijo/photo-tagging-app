@@ -10,7 +10,7 @@ const routes = [
     errorElement: <ErrorPage />,
     children: [
       { index: true, path: "/", element: <Home /> },
-      { path: "/game", element: <Game /> },
+      { path: "/game/:puzzleId", element: <Game /> },
     ],
   },
 ];
