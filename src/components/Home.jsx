@@ -1,17 +1,18 @@
-import heroImg from "../assets/hero.jpeg";
+import heroImg from "/assets/hero.jpeg";
 import { Link } from "react-router-dom";
 import puzzles from "../utils/puzzles";
 
 function Heading() {
   return (
     <>
-      <div className="flex flex-col h-[10vh]">
+      <div className="flex sticky top-0 flex-col h-[10vh]">
         <div className="bg-[#F8B9AB] h-1/4"></div>
         <div className="bg-[#f8e7ab] h-1/2">
           <h1 className="pl-2 lg:pl-5 text-4xl lg:text-5xl font-joti">
             Where's Pikachu?
           </h1>
         </div>
+        <div className="bg-white h-1/5"></div>
       </div>
     </>
   );

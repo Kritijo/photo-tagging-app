@@ -1,4 +1,4 @@
-import error from "./assets/error.jpeg";
+import error from "/assets/error.jpeg";
 
 const ErrorPage = () => {
   return (
