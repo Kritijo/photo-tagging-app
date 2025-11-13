@@ -1,26 +1,4 @@
-import { useState, useEffect } from "react";
-
-function Characters({ characterOptions }) {
-  const [sprites, setSprites] = useState({});
-
-  useEffect(() => {
-    characterOptions.forEach(async (name) => {
-      if (sprites[name]) return;
-      try {
-        const res = await fetch(
-          `https://pokeapi.co/api/v2/pokemon/${name.toLowerCase()}`
-        );
-        const data = await res.json();
-        setSprites((prev) => ({
-          ...prev,
-          [name]: data.sprites.other["official-artwork"].front_default,
-        }));
-      } catch (err) {
-        console.error(`Error fetching ${name}`, err);
-      }
-    });
-  }, [characterOptions]);
-
+function Characters({ characterOptions, sprites }) {
   return (
     <div className="flex gap-3 items-center justify-center">
       {characterOptions.map((character) => (

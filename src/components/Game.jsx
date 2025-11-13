@@ -1,38 +1,56 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import puzzles from "../utils/puzzles";
 import { useParams } from "react-router-dom";
 
 import StopWatch from "./Stopwatch";
 import Characters from "./Characters";
-
-function RedDot({ dotX, dotY }) {
-  return (
-    <div
-      className="absolute w-4 h-4 bg-red-500 rounded-full pointer-events-none"
-      style={{
-        left: `${dotX * 100}%`,
-        top: `${dotY * 100}%`,
-        transform: "translate(-50%, -50%)",
-      }}
-    ></div>
-  );
-}
+import CharacterGuess from "./CharacterGuess";
 
 function Game() {
   const { puzzleId } = useParams();
   const puzzle = puzzles.find((p) => p.id === parseInt(puzzleId));
 
   if (!puzzle)
-    return <p className="text-center text-red-500">Puzzle not found!</p>;
+    return (
+      <p className="text-center text-2xl font-bold p-2 text-red-500">
+        Puzzle not found!
+      </p>
+    );
 
-  const [dot, setDot] = useState(null);
-  
+  const [sprites, setSprites] = useState({});
+  const [clickPosition, setClickPosition] = useState();
+  const [showCharacterBox, setShowCharacterBox] = useState(false);
+
+  useEffect(() => {
+    puzzle.characters.forEach(async (name) => {
+      if (sprites[name]) return;
+      try {
+        const res = await fetch(
+          `https://pokeapi.co/api/v2/pokemon/${name.toLowerCase()}`
+        );
+        const data = await res.json();
+        setSprites((prev) => ({
+          ...prev,
+          [name]: data.sprites.other["official-artwork"].front_default,
+        }));
+      } catch (err) {
+        console.error(`Error fetching ${name}`, err);
+      }
+    });
+  }, [puzzle.characters]);
+
   const handleClick = (e) => {
     const rect = e.target.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
 
-    setDot({ x, y });
+    setClickPosition({ x, y });
+    setShowCharacterBox(true);
+  };
+
+  const handleSelect = (character) => {
+    console.log("User guessed:", character, "at", clickPosition);
+    setShowCharacterBox(false);
   };
 
   return (
@@ -40,16 +58,24 @@ function Game() {
       {/* Top bar */}
       <div className="sticky top-0 left-0 w-full z-40 flex flex-row items-center justify-center gap-4 p-3">
         <StopWatch />
-        <Characters characterOptions={puzzle.characters} />
+        <Characters characterOptions={puzzle.characters} sprites={sprites}/>
       </div>
       {/* Puzzle image */}
-      <div className="relative inline-block" onClick={handleClick}>
+      <div className="relative block mx-auto w-fit">
         <img
           src={puzzle.imageUrl}
           alt={puzzle.title}
-          className="block mx-auto max-w-none"
+          className="max-w-none cursor-pointer"
+          onClick={handleClick}
         />
-        {dot && <RedDot dotX={dot.x} dotY={dot.y} />}
+        {showCharacterBox && (
+          <CharacterGuess
+            clickPosition={clickPosition}
+            characterOptions={puzzle.characters}
+            sprites={sprites}
+            onSelect={handleSelect}
+          />
+        )}
       </div>
     </div>
   );
