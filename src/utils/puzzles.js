@@ -1,24 +1,24 @@
 const puzzles = [
   {
     id: 1,
-    title: "Forest Puzzle",
-    imageUrl: "/assets/illus.jpeg",
-    characters: ["Pikachu", "Staryu", "Jigglypuff"],
-    difficulty: "Easy",
+    title: "Psyduck Plaza",
+    imageUrl: "/assets/illus_market.jpg",
+    characters: ["Pikachu", "Staryu", "Gyarados"],
+    difficulty: "⭐️",
   },
   {
     id:2,
-    title: "Beach Puzzle",
-    imageUrl: "/assets/illus.jpeg",
-    characters: ["Squirtle", "Bulbasaur", "Meowth"],
-    difficulty: "Medium",
+    title: "Undersea Expedition",
+    imageUrl: "/assets/illus_underwater.jpg",
+    characters: ["Lanturn", "Mantyke", "Ducklett"],
+    difficulty: "⭐️⭐️",
   },
   {
     id:3,
-    title: "Mountain Puzzle",
-    imageUrl: "/assets/illus.jpeg",
-    characters: ["Pikachu", "Eevee", "Snorlax"],
-    difficulty: "Hard",
+    title: "Say Psy!",
+    imageUrl: "/assets/illus_snap.jpg",
+    characters: ["Whismur", "Weepinbell", "Altaria"],
+    difficulty: "⭐️⭐️⭐️",
   },
 ];
 

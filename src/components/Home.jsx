@@ -5,14 +5,10 @@ import puzzles from "../utils/puzzles";
 function Heading() {
   return (
     <>
-      <div className="flex sticky top-0 flex-col h-[10vh]">
-        <div className="bg-[#F8B9AB] h-1/4"></div>
-        <div className="bg-[#f8e7ab] h-1/2">
-          <h1 className="pl-2 lg:pl-5 text-4xl lg:text-5xl font-joti">
-            Where's Pikachu?
-          </h1>
-        </div>
-        <div className="bg-white h-1/5"></div>
+      <div className="bg-gradient-to-r from-[#F8B9AB] via-[#f8e7ab] to-[#A9BCED] py-6 shadow-md">
+        <h1 className="text-center text-5xl lg:text-6xl font-joti drop-shadow-lg">
+          Where's Pikachu?
+        </h1>
       </div>
     </>
   );
@@ -20,36 +16,46 @@ function Heading() {
 
 function Hero() {
   return (
-    <div className="mb-10 flex flex-col lg:flex-row bg-[#ebe8be] rounded-3xl">
-      <div className="p-2">
-        <img src={heroImg} className="rounded-3xl h-full w-full"></img>
+    <div className="mb-10 flex flex-col lg:flex-row bg-gradient-to-br from-[#fff8dc] to-[#ebe8be] rounded-3xl overflow-hidden">
+      <div className="lg:w-1/2 p-2">
+        <img
+          src={heroImg}
+          className="rounded-3xl w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+          alt="hero"
+        />
       </div>
-      <div className="font-josefin flex flex-col gap-10 justify-center items-center text-center text-xl lg:text-2xl p-4 lg:p-10">
-        <p>
-          Can you spot 'em all? Dive into bustling scenes and pinpoint your
-          favourite Pokémon hidden in plain sight.
-        </p>
-        <p>
-          Test your eyes, challenge the clock, and become the ultimate
-          Poké-detective!
-        </p>
+      <div className="lg:w-1/2 flex flex-col justify-center items-center p-10 text-center">
+        <div className="bg-white/70 backdrop-blur-md rounded-3xl p-6 shadow-md transition-transform duration-500 hover:scale-105">
+          <h2 className="text-3xl font-joti mb-4">Spot the Pokémon!</h2>
+          <p className="text-lg lg:text-xl font-josefin">
+            Can you spot 'em all? Dive into bustling scenes and pinpoint your
+            favourite Pokémon hidden in plain sight.
+          </p>
+        </div>
       </div>
     </div>
   );
 }
 
-function PuzzleCard({ puzzleId, imageUrl, title }) {
+function PuzzleCard({ puzzleId, imageUrl, title, difficulty }) {
   return (
-    <div className="bg-[#D9D9D9] rounded-3xl shadow-lg flex flex-col items-center hover:shadow-2xl transition-shadow duration-300">
-      <div className="flex-1">
-        <img src={imageUrl} className="rounded-t-3xl" />
-        <h3 className="text-lg font-semibold font-josefin text-center p-1 bg-[#8092c0]">
-          {title}
-        </h3>
+    <div className="bg-gradient-to-r from-[#d9d9d9] to-[#f8f4e6] rounded-3xl shadow-lg overflow-hidden transform hover:-translate-y-2 hover:rotate-1 transition-all duration-300">
+      <div className="relative">
+        <img
+          src={imageUrl}
+          className="rounded-t-3xl w-full h-56 object-cover"
+          alt={title}
+        />
+        <span className="absolute top-2 right-2 bg-[#A9BCED] text-xs font-josefin px-3 py-1 rounded-full shadow-md">
+          {difficulty}
+        </span>
       </div>
+      <h3 className="text-lg font-semibold font-josefin text-center p-1 bg-[#A9BCED]">
+        {title}
+      </h3>
       <div className="p-4">
         <Link to={`/game/${puzzleId}`}>
-          <button className="bg-[#A9BCED] font-josefin text-lg rounded-3xl w-full py-2 px-10 cursor-pointer shadow-md hover:bg-[#8FA9D0] transition-colors duration-300">
+          <button className="bg-gradient-to-r from-[#3c548f] to-[#6781a3] text-white font-josefin text-lg rounded-3xl w-full py-2 px-10 cursor-pointer shadow-md hover:from-[#5a7193] hover:to-[#B9CDEA] active:scale-95 transition-all duration-300">
             Start
           </button>
         </Link>
@@ -60,17 +66,18 @@ function PuzzleCard({ puzzleId, imageUrl, title }) {
 
 function Puzzles() {
   return (
-    <div className="bg-[#F0E0C2] rounded-3xl p-2 lg:p-4">
-      <h2 className="text-4xl font-extrabold text-center font-josefin my-2">
-        Puzzles
+    <div className="bg-gradient-to-tl from-[#f3caca] to-[#fcf3e3] rounded-3xl">
+      <h2 className="text-4xl font-extrabold text-center font-josefin pt-6">
+        Puzzles˚✧
       </h2>
-      <div className="grid m-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-12">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-5 lg:gap-12 p-8">
         {puzzles.map((puzzle) => (
           <PuzzleCard
             key={puzzle.id}
             puzzleId={puzzle.id}
             imageUrl={puzzle.imageUrl}
             title={puzzle.title}
+            difficulty={puzzle.difficulty}
           />
         ))}
       </div>
@@ -80,7 +87,7 @@ function Puzzles() {
 
 function Footer() {
   return (
-    <footer className="bg-[#D9D9D9] text-center p-4">
+    <footer className="bg-gradient-to-br from-purple-100 to-purple-300 text-center p-4">
       <p className="text-lg font-josefin">
         © {new Date().getFullYear()} Where's Pikachu?
       </p>

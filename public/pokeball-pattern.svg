@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <!-- top half of Pokéball -->
+  <path d="M25,60 a35,35 0 1,1 70,0" fill="#f9b5b5" opacity="0.15"/>
+  <!-- bottom half -->
+  <path d="M95,60 a35,35 0 1,1 -70,0" fill="#ffffff" opacity="0.15"/>
+  <!-- outer ring -->
+  <circle cx="60" cy="60" r="35" fill="none" stroke="#d3d3d3" stroke-width="2" opacity="0.2"/>
+  <!-- center button -->
+  <circle cx="60" cy="60" r="6" fill="#ffffff" stroke="#d3d3d3" stroke-width="2" opacity="0.2"/>
+  <!-- divider line -->
+  <line x1="25" y1="60" x2="95" y2="60" stroke="#d3d3d3" stroke-width="2" opacity="0.2" />
+</svg>
