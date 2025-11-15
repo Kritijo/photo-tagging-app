@@ -1,6 +1,7 @@
 import heroImg from "/assets/hero.jpeg";
 import { Link } from "react-router-dom";
-import puzzles from "../utils/puzzles";
+import { usePuzzles } from "../context/PuzzleContext";
+import bouncingBall from "/bouncing-ball.svg";
 
 function Heading() {
   return (
@@ -65,21 +66,26 @@ function PuzzleCard({ puzzleId, imageUrl, title, difficulty }) {
 }
 
 function Puzzles() {
+  const puzzles = usePuzzles();
   return (
     <div className="bg-gradient-to-tl from-[#f3caca] to-[#fcf3e3] rounded-3xl">
       <h2 className="text-4xl font-extrabold text-center font-josefin pt-6">
         Puzzles˚✧
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-5 lg:gap-12 p-8">
-        {puzzles.map((puzzle) => (
-          <PuzzleCard
-            key={puzzle.id}
-            puzzleId={puzzle.id}
-            imageUrl={puzzle.imageUrl}
-            title={puzzle.title}
-            difficulty={puzzle.difficulty}
-          />
-        ))}
+        {!puzzles ? (
+          <img src={bouncingBall} className="w-14 md:w-28" />
+        ) : (
+          puzzles.map((puzzle) => (
+            <PuzzleCard
+              key={puzzle.id}
+              puzzleId={puzzle.id}
+              imageUrl={puzzle.imageUrl}
+              title={puzzle.title}
+              difficulty={puzzle.difficulty}
+            />
+          ))
+        )}
       </div>
     </div>
   );

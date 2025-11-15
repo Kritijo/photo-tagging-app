@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import puzzles from "../utils/puzzles";
+import { usePuzzles } from "../context/PuzzleContext";
 import { useParams } from "react-router-dom";
 
 import StopWatch from "./Stopwatch";
@@ -8,7 +8,10 @@ import CharacterGuess from "./CharacterGuess";
 
 function Game() {
   const { puzzleId } = useParams();
-  const puzzle = puzzles.find((p) => p.id === parseInt(puzzleId));
+  const puzzles = usePuzzles();
+
+  if (!puzzles) return <p>Loading...</p>;
+  const puzzle = puzzles.find((p) => p.id === puzzleId);
 
   if (!puzzle)
     return (

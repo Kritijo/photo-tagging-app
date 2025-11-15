@@ -1,0 +1,31 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Pokeball group -->
+  <g>
+    <!-- bounce animation -->
+    <animateTransform
+      attributeName="transform"
+      type="translate"
+      dur="1.8s"
+      values="0 0; 0 80; 0 0"
+      keySplines=".6 0 1 .4; 0 .8 .2 1"
+      calcMode="spline"
+      repeatCount="indefinite"
+    />
+
+    <!-- Shadow -->
+    <ellipse cx="100" cy="175" rx="35" ry="10" fill="#0003">
+      <animate attributeName="opacity" values="0.2;0.05;0.2" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="rx" values="35;10;35" dur="1.8s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Top half -->
+    <path d="M50 100 A50 50 0 0 1 150 100" fill="#f1414dff" stroke="#000" stroke-width="2"/>
+
+    <!-- Bottom half -->
+    <path d="M150 100 A50 50 0 0 1 50 100" fill="#ffffff" stroke="#000" stroke-width="2"/>
+
+    <!-- Center band -->
+    <circle cx="100" cy="100" r="18" fill="#ffffff" stroke="#000" stroke-width="3"/>
+    <circle cx="100" cy="100" r="6" fill="#000"/>
+  </g>
+</svg>
