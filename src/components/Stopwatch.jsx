@@ -1,8 +1,6 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 
-function StopWatch({ finished }) {
-  const [counter, setCounter] = useState(0);
-
+function StopWatch({ counter, setCounter, finished }) {
   useEffect(() => {
     if (finished) return;
     const key = setInterval(() => {

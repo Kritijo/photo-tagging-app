@@ -1,18 +1,23 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { usePuzzles } from "../context/PuzzleContext";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
+import Confetti from "react-confetti";
 
 import StopWatch from "./Stopwatch";
 import Characters from "./Characters";
 import CharacterGuess from "./CharacterGuess";
+import CongratsDialog from "./CongratsDialog";
+
+import { useSprites } from "../utils/useSprites";
+import { isHit, getNormalizedCoords } from "../utils/clickCoord";
 
 function Game() {
+  const navigate = useNavigate();
   const { puzzleId } = useParams();
   const puzzles = usePuzzles();
-
   if (!puzzles) return <p>Loading...</p>;
-  const puzzle = puzzles.find((p) => p.id === puzzleId);
 
+  const puzzle = puzzles.find((p) => p.id === puzzleId);
   if (!puzzle)
     return (
       <p className="text-center text-2xl font-bold p-2 text-red-500">
@@ -20,56 +25,24 @@ function Game() {
       </p>
     );
 
-  const [sprites, setSprites] = useState({});
+  const [counter, setCounter] = useState(0);
   const [clickPosition, setClickPosition] = useState();
   const [showCharacterBox, setShowCharacterBox] = useState(false);
   const [hits, setHits] = useState({});
 
+  const sprites = useSprites(puzzle.characters);
   const finished =
     Object.keys(hits).length === 3 &&
     Object.values(hits).every((v) => v === true);
 
-  useEffect(() => {
-    puzzle.characters.forEach(async (name) => {
-      if (sprites[name]) return;
-      try {
-        const res = await fetch(
-          `https://pokeapi.co/api/v2/pokemon/${name.toLowerCase()}`
-        );
-        const data = await res.json();
-        setSprites((prev) => ({
-          ...prev,
-          [name]: data.sprites.other["official-artwork"].front_default,
-        }));
-      } catch (err) {
-        console.error(`Error fetching ${name}`, err);
-      }
-    });
-  }, [puzzle.characters]);
-
   const handleClick = (e) => {
     if (finished) return;
-
-    const rect = e.target.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = (e.clientY - rect.top) / rect.height;
-
-    setClickPosition({ x: x.toFixed(3), y: y.toFixed(3) });
+    setClickPosition(getNormalizedCoords(e));
     setShowCharacterBox(true);
   };
 
   const handleSelect = (character) => {
-    const target = puzzle.positions[character];
-
-    const isHit = (target) => {
-      const TOLERANCE = 0.03;
-      return (
-        Math.abs(clickPosition.x - target.x) < TOLERANCE &&
-        Math.abs(clickPosition.y - target.y) < TOLERANCE
-      );
-    };
-
-    if (isHit(target)) {
+    if (isHit(clickPosition, puzzle.positions[character])) {
       setHits((prev) => ({ ...prev, [character]: true }));
     }
     setShowCharacterBox(false);
@@ -77,16 +50,18 @@ function Game() {
 
   return (
     <div className="relative w-full h-screen overflow-auto">
-      {/* Top bar */}
       <div className="sticky top-0 left-0 w-full z-40 flex flex-row items-center justify-center gap-4 p-3">
-        <StopWatch finished={finished} />
+        <StopWatch
+          counter={counter}
+          setCounter={setCounter}
+          finished={finished}
+        />
         <Characters
           characterOptions={puzzle.characters}
           sprites={sprites}
           hits={hits}
         />
       </div>
-      {/* Puzzle image */}
       <div className="relative block mx-auto w-fit">
         <img
           src={puzzle.imageUrl}
@@ -104,6 +79,23 @@ function Game() {
           />
         )}
       </div>
+      {finished && (
+        <>
+          <Confetti
+            numberOfPieces={150}
+            gravity={0.2}
+            recycle={true}
+            tweenDuration={6000}
+          />
+          <CongratsDialog
+            time={counter}
+            onSubmit={(name) => {
+              console.log("User name:", name);
+              navigate("/");
+            }}
+          />
+        </>
+      )}
     </div>
   );
 }
