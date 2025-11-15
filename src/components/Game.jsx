@@ -20,6 +20,11 @@ function Game() {
   const [sprites, setSprites] = useState({});
   const [clickPosition, setClickPosition] = useState();
   const [showCharacterBox, setShowCharacterBox] = useState(false);
+  const [hits, setHits] = useState({});
+
+  const finished =
+    Object.keys(hits).length === 3 &&
+    Object.values(hits).every((v) => v === true);
 
   useEffect(() => {
     puzzle.characters.forEach(async (name) => {
@@ -40,16 +45,30 @@ function Game() {
   }, [puzzle.characters]);
 
   const handleClick = (e) => {
+    if (finished) return;
+
     const rect = e.target.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
 
-    setClickPosition({ x, y });
+    setClickPosition({ x: x.toFixed(3), y: y.toFixed(3) });
     setShowCharacterBox(true);
   };
 
   const handleSelect = (character) => {
-    console.log("User guessed:", character, "at", clickPosition);
+    const target = puzzle.positions[character];
+
+    const isHit = (target) => {
+      const TOLERANCE = 0.03;
+      return (
+        Math.abs(clickPosition.x - target.x) < TOLERANCE &&
+        Math.abs(clickPosition.y - target.y) < TOLERANCE
+      );
+    };
+
+    if (isHit(target)) {
+      setHits((prev) => ({ ...prev, [character]: true }));
+    }
     setShowCharacterBox(false);
   };
 
@@ -57,8 +76,12 @@ function Game() {
     <div className="relative w-full h-screen overflow-auto">
       {/* Top bar */}
       <div className="sticky top-0 left-0 w-full z-40 flex flex-row items-center justify-center gap-4 p-3">
-        <StopWatch />
-        <Characters characterOptions={puzzle.characters} sprites={sprites}/>
+        <StopWatch finished={finished} />
+        <Characters
+          characterOptions={puzzle.characters}
+          sprites={sprites}
+          hits={hits}
+        />
       </div>
       {/* Puzzle image */}
       <div className="relative block mx-auto w-fit">
@@ -73,6 +96,7 @@ function Game() {
             clickPosition={clickPosition}
             characterOptions={puzzle.characters}
             sprites={sprites}
+            hits={hits}
             onSelect={handleSelect}
           />
         )}

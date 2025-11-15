@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 
-function StopWatch() {
+function StopWatch({ finished }) {
   const [counter, setCounter] = useState(0);
 
   useEffect(() => {
+    if (finished) return;
     const key = setInterval(() => {
       setCounter((count) => count + 1);
     }, 1000);
@@ -11,7 +12,7 @@ function StopWatch() {
     return () => {
       clearInterval(key);
     };
-  }, []);
+  }, [finished]);
 
   const minutes = Math.floor(counter / 60);
   const seconds = counter % 60;

@@ -2,6 +2,7 @@ function CharacterGuess({
   clickPosition,
   characterOptions,
   sprites,
+  hits = {},
   onSelect,
 }) {
   return (
@@ -22,20 +23,32 @@ function CharacterGuess({
           transform: "translate(15%, 1%)",
         }}
       >
-        {characterOptions.map((char) => (
-          <button
-            key={char}
-            onClick={() => onSelect(char)}
-            className="p-1 rounded-md hover:bg-[#f8e7ab] transition-colors"
-          >
-            <div className="flex justify-between items-center flex-wrap">
-              {sprites[char] && (
-                <img src={sprites[char]} alt={char} className="w-10 h-10" />
-              )}
-              <span>{char}</span>
-            </div>
-          </button>
-        ))}
+        {characterOptions.map((character) => {
+          const isHit = hits[character];
+          return (
+            <button
+              key={character}
+              onClick={() => onSelect(character)}
+              className="p-1 rounded-md hover:bg-[#f8e7ab] transition-colors"
+            >
+              <div className="flex justify-between items-center flex-wrap">
+                {sprites[character] && (
+                  <img
+                    src={sprites[character]}
+                    alt={character}
+                    className="w-10 h-10"
+                    style={isHit ? { filter: "grayscale(100%)" } : {}}
+                  />
+                )}
+                {isHit ? (
+                  <span className="line-through">{character}</span>
+                ) : (
+                  <span>{character}</span>
+                )}
+              </div>
+            </button>
+          );
+        })}
       </div>
     </>
   );
