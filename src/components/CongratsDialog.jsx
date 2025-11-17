@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { saveScore } from "../firebase/leaderboardService";
 
-function CongratsDialog({ time, onSubmit }) {
+function CongratsDialog({ puzzleId, time, onSubmit }) {
   const [name, setName] = useState("");
 
   return (
@@ -12,7 +13,6 @@ function CongratsDialog({ time, onSubmit }) {
           You found everyone in <span className="font-semibold">{time}s</span>!
         </p>
 
-        {/* Name input */}
         <input
           type="text"
           placeholder="Enter your name"
@@ -22,7 +22,11 @@ function CongratsDialog({ time, onSubmit }) {
         />
 
         <button
-          onClick={() => onSubmit(name)}
+          onClick={async () => {
+            if (!name.trim()) return;
+            await saveScore(puzzleId, name, time);
+            onSubmit(name);
+          }}
           disabled={!name.trim()}
           className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg disabled:opacity-40"
         >

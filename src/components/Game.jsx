@@ -89,9 +89,9 @@ function Game() {
           />
           <CongratsDialog
             time={counter}
+            puzzleId={puzzleId}
             onSubmit={(name) => {
-              console.log("User name:", name);
-              navigate("/");
+              navigate(`/game/${puzzleId}/${puzzle.title}/leaderboard`);
             }}
           />
         </>
