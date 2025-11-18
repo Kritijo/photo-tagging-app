@@ -1,3 +1,5 @@
+import { useFloating, offset, flip, shift } from "@floating-ui/react";
+
 function CharacterGuess({
   clickPosition,
   characterOptions,
@@ -5,10 +7,16 @@ function CharacterGuess({
   hits = {},
   onSelect,
 }) {
+  const { refs, floatingStyles } = useFloating({
+    placement: "right-start",
+    middleware: [offset(1), flip(), shift()],
+  });
   return (
     <>
       <span
-        className="absolute w-12 h-12 p-2 z-50 rounded-full border border-gray-300  border-dashed bg-black/40"
+        key={`${clickPosition.x}-${clickPosition.y}`}
+        ref={refs.setReference}
+        className="absolute w-12 h-12 p-2 z-50 rounded-full border border-dashed border-gray-300 bg-black/40"
         style={{
           left: `${clickPosition.x * 100}%`,
           top: `${clickPosition.y * 100}%`,
@@ -16,12 +24,9 @@ function CharacterGuess({
         }}
       ></span>
       <div
+        ref={refs.setFloating}
         className="absolute z-10 bg-gradient-to-br from-white to-blue-100 rounded-xl shadow-lg p-2 font-josefin border border-gray-300 flex flex-col gap-1"
-        style={{
-          left: `${clickPosition.x * 100}%`,
-          top: `${clickPosition.y * 100}%`,
-          transform: "translate(15%, 1%)",
-        }}
+        style={floatingStyles}
       >
         {characterOptions.map((character) => {
           const isHit = hits[character];
