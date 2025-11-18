@@ -1,13 +1,15 @@
 import { useState } from "react";
-import { usePuzzles } from "../context/PuzzleContext";
 import { useParams, useNavigate } from "react-router-dom";
 import Confetti from "react-confetti";
+import toast, { Toaster } from "react-hot-toast";
 
 import StopWatch from "./Stopwatch";
 import Characters from "./Characters";
 import CharacterGuess from "./CharacterGuess";
+import Marker from "./Marker";
 import CongratsDialog from "./CongratsDialog";
 
+import { usePuzzles } from "../utils/usePuzzles";
 import { useSprites } from "../utils/useSprites";
 import { isHit, getNormalizedCoords } from "../utils/clickCoord";
 
@@ -15,9 +17,17 @@ function Game() {
   const navigate = useNavigate();
   const { puzzleId } = useParams();
   const puzzles = usePuzzles();
+
+  const [counter, setCounter] = useState(0);
+  const [clickPosition, setClickPosition] = useState();
+  const [showCharacterBox, setShowCharacterBox] = useState(false);
+  const [hits, setHits] = useState({});
+
   if (!puzzles) return <p>Loading...</p>;
 
   const puzzle = puzzles.find((p) => p.id === puzzleId);
+  const sprites = useSprites(puzzle?.characters);
+
   if (!puzzle)
     return (
       <p className="text-center text-2xl font-bold p-2 text-red-500">
@@ -25,14 +35,8 @@ function Game() {
       </p>
     );
 
-  const [counter, setCounter] = useState(0);
-  const [clickPosition, setClickPosition] = useState();
-  const [showCharacterBox, setShowCharacterBox] = useState(false);
-  const [hits, setHits] = useState({});
-
-  const sprites = useSprites(puzzle.characters);
   const finished =
-    Object.keys(hits).length === 3 &&
+    Object.keys(hits).length === puzzle.characters.length &&
     Object.values(hits).every((v) => v === true);
 
   const handleClick = (e) => {
@@ -44,7 +48,8 @@ function Game() {
   const handleSelect = (character) => {
     if (isHit(clickPosition, puzzle.positions[character])) {
       setHits((prev) => ({ ...prev, [character]: true }));
-    }
+      toast.success(`You found ${character}!`);
+    } else toast.error("Try again!");
     setShowCharacterBox(false);
   };
 
@@ -78,7 +83,17 @@ function Game() {
             onSelect={handleSelect}
           />
         )}
+        <Marker
+          characterOptions={puzzle.characters}
+          hits={hits}
+          positions={puzzle.positions}
+        />
       </div>
+      <Toaster
+        containerStyle={{
+          marginTop: "80px",
+        }}
+      />
       {finished && (
         <>
           <Confetti
@@ -90,7 +105,7 @@ function Game() {
           <CongratsDialog
             time={counter}
             puzzleId={puzzleId}
-            onSubmit={(name) => {
+            onSubmit={() => {
               navigate(`/game/${puzzleId}/${puzzle.title}/leaderboard`);
             }}
           />

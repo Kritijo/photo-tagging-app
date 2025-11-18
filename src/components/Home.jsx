@@ -1,6 +1,6 @@
 import heroImg from "/assets/hero.jpeg";
 import { Link } from "react-router-dom";
-import { usePuzzles } from "../context/PuzzleContext";
+import { usePuzzles } from "../utils/usePuzzles";
 import bouncingBall from "/bouncing-ball.svg";
 
 function Heading() {
@@ -67,6 +67,7 @@ function PuzzleCard({ puzzleId, imageUrl, title, difficulty }) {
 
 function Puzzles() {
   const puzzles = usePuzzles();
+
   return (
     <div className="bg-gradient-to-tl from-[#f3caca] to-[#fcf3e3] rounded-3xl">
       <h2 className="text-4xl font-extrabold text-center font-josefin pt-6">

@@ -25,14 +25,17 @@ function LeaderBoard() {
         <div className="relative h-[40vh] md:h-[40vh] overflow-auto">
           <div
             className={`sticky top-0 left-0 ${gridLayout}
-            bg-red-200 font-bold text-base md:text-lg p-2`}
+            bg-red-200 font-bold text-lg md:text-lg p-2`}
           >
             <div>Rank</div>
             <div>Username</div>
             <div>Time</div>
           </div>
           {leaderboard.map((value, i) => (
-            <div className={`${gridLayout} pl-3 py-1`} key={value.createdAt}>
+            <div
+              className={`${gridLayout} pl-3 py-1 text-base font-medium`}
+              key={value.createdAt}
+            >
               <div>{i + 1}</div>
               <div>{value.name}</div>
               <div>{value.time}s</div>

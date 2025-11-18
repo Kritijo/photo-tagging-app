@@ -20,7 +20,7 @@ function Characters({ characterOptions, sprites, hits = {} }) {
               <img
                 src={sprites[character]}
                 alt={character}
-                className="w-10 h-10 lg:w-14 lg:h-14 rounded-full object-contain drop-shadow-sm"
+                className="w-10 h-10 md:w-16 md:h-16 rounded-full object-contain drop-shadow-sm"
                 style={isHit ? { filter: "grayscale(100%)" } : {}}
               />
             ) : (
