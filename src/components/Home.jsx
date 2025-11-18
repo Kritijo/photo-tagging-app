@@ -2,6 +2,7 @@ import heroImg from "/assets/hero.jpeg";
 import { Link } from "react-router-dom";
 import { usePuzzles } from "../utils/usePuzzles";
 import bouncingBall from "/bouncing-ball.svg";
+import { HashLink } from "react-router-hash-link";
 
 function Heading() {
   return (
@@ -26,13 +27,15 @@ function Hero() {
         />
       </div>
       <div className="lg:w-1/2 flex flex-col justify-center items-center p-10 text-center">
-        <div className="bg-white/70 backdrop-blur-md rounded-3xl p-6 shadow-md transition-transform duration-500 hover:scale-105">
-          <h2 className="text-3xl font-joti mb-4">Spot the Pokémon!</h2>
-          <p className="text-lg lg:text-xl font-josefin">
-            Can you spot 'em all? Dive into bustling scenes and pinpoint your
-            favourite Pokémon hidden in plain sight.
-          </p>
-        </div>
+        <HashLink smooth to="/#puzzles">
+          <div className="bg-white/70 backdrop-blur-md rounded-3xl p-6 shadow-md transition-transform duration-500 hover:scale-105">
+            <h2 className="text-3xl font-joti mb-4">Spot the Pokémon!</h2>
+            <p className="text-lg lg:text-xl font-josefin">
+              Can you spot 'em all? Dive into bustling scenes and pinpoint your
+              favourite Pokémon hidden in plain sight.
+            </p>
+          </div>
+        </HashLink>
       </div>
     </div>
   );
@@ -67,26 +70,23 @@ function PuzzleCard({ puzzleId, imageUrl, title, difficulty }) {
 
 function Puzzles() {
   const puzzles = usePuzzles();
-
+  if (!puzzles?.length)
+    return <img src={bouncingBall} className="w-14 md:w-28" />;
   return (
     <div className="bg-gradient-to-tl from-[#f3caca] to-[#fcf3e3] rounded-3xl">
       <h2 className="text-4xl font-extrabold text-center font-josefin pt-6">
         Puzzles˚✧
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-5 lg:gap-12 p-8">
-        {!puzzles ? (
-          <img src={bouncingBall} className="w-14 md:w-28" />
-        ) : (
-          puzzles.map((puzzle) => (
-            <PuzzleCard
-              key={puzzle.id}
-              puzzleId={puzzle.id}
-              imageUrl={puzzle.imageUrl}
-              title={puzzle.title}
-              difficulty={puzzle.difficulty}
-            />
-          ))
-        )}
+        {puzzles.map((puzzle) => (
+          <PuzzleCard
+            key={puzzle.id}
+            puzzleId={puzzle.id}
+            imageUrl={puzzle.imageUrl}
+            title={puzzle.title}
+            difficulty={puzzle.difficulty}
+          />
+        ))}
       </div>
     </div>
   );
@@ -108,7 +108,9 @@ function Home() {
       <Heading />
       <main className="max-w-6xl mx-auto p-6 min-h-screen">
         <Hero />
-        <Puzzles />
+        <section id="puzzles">
+          <Puzzles />
+        </section>
       </main>
       <Footer />
     </>

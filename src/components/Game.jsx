@@ -18,15 +18,16 @@ function Game() {
   const { puzzleId } = useParams();
   const puzzles = usePuzzles();
 
+  const puzzle = (puzzles || []).find((p) => p.id === puzzleId);
+  const sprites = useSprites(puzzle ? puzzle.characters : []);
+
   const [counter, setCounter] = useState(0);
   const [clickPosition, setClickPosition] = useState();
   const [showCharacterBox, setShowCharacterBox] = useState(false);
   const [hits, setHits] = useState({});
 
-  if (!puzzles) return <p>Loading...</p>;
-
-  const puzzle = puzzles.find((p) => p.id === puzzleId);
-  const sprites = useSprites(puzzle?.characters);
+  if (!puzzles?.length)
+    return <p className="text-center text-2xl font-semibold p-2">Loading...</p>;
 
   if (!puzzle)
     return (
@@ -89,11 +90,7 @@ function Game() {
           positions={puzzle.positions}
         />
       </div>
-      <Toaster
-        containerStyle={{
-          marginTop: "80px",
-        }}
-      />
+      <Toaster containerClassName="!top-[90px] md:!top-[120px]" />
       {finished && (
         <>
           <Confetti
