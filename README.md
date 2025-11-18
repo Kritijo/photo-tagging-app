@@ -1,37 +1,62 @@
 # Photo Tagging App
 
-## Quick start
+A fast, interactive web app where users identify characters hidden inside detailed images. Built with React and Firebase for a smooth, real-time experience.
 
-Requirements:
+## Features
 
-- Node.js 16+ (or compatible LTS)
-- npm or yarn
+- Click-to-find gameplay with character markers and sprites
+- Timer and leaderboard integration (Firebase)
+- Responsive layout and polished UI with Tailwind CSS
+- Smooth scrolling to sections and hash navigation
+- Multiple Puzzles Support
+- Confetti and completion dialog on puzzle finish
 
-Install dependencies:
+## Tech stack
+
+- React + Vite
+- Firebase Firestore
+- React Router
+- Tailwind CSS
+- Custom Hooks & Services architecture
+
+## Getting started
+
+### Prerequisites
+
+- Node.js v16+ and npm (or pnpm/yarn)
+- Firebase project + Firestore configured
+
+### Install
 
 ```bash
+cd photo-tagging-app
 npm install
 ```
 
-Run the dev server:
+### Development
 
 ```bash
 npm run dev
 ```
 
-Open http://localhost:5173 in your browser (Vite's default). If the port differs, check the terminal output.
+## Project Structure
 
-Build for production:
+src/
+├── components/
+├── firebase/
+│ ├── leaderboardService.js
+│ ├── puzzlesService.js
+│ └── firebaseConfig.js
+├── utils/
+├── App.jsx
+├── main.jsx
+└── routes.jsx
 
-```bash
-npm run build
-```
+## Credits
 
-Preview production build:
+This project uses artwork for educational purposes only.
 
-```bash
-npm run preview
-```
+- Puzzle Images: Collected from Pinterest — original artists unknown. If you are the creator of any image used in this project and would like it removed or credited properly, please reach out.
 
 ## License
 

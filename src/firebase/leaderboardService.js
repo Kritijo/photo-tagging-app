@@ -7,7 +7,7 @@ import {
   limit as fbLimit, 
   serverTimestamp 
 } from "firebase/firestore";
-import { db } from "../firebase";
+import { db } from "./firebaseConfig";
 
 export const saveScore = async (puzzleId, name, time) => {
   const leaderboardRef = collection(db, "puzzles", puzzleId, "leaderboard");
@@ -22,11 +22,20 @@ export const saveScore = async (puzzleId, name, time) => {
 export const getLeaderboard = async (puzzleId, top = 10) => {
   const leaderboardRef = collection(db, "puzzles", puzzleId, "leaderboard");
 
-  const q = query(
-    leaderboardRef,
-    orderBy("time", "asc"),
-    fbLimit(top)
-  );
+   let q;
+
+  if (top === "all") {
+    q = query(
+      leaderboardRef,
+      orderBy("time", "asc")
+    );
+  } else {
+    q = query(
+      leaderboardRef,
+      orderBy("time", "asc"),
+      fbLimit(top)
+    );
+  }
 
   const snapshot = await getDocs(q);
   return snapshot.docs.map(doc => ({

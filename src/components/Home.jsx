@@ -1,4 +1,4 @@
-import heroImg from "/assets/hero.jpeg";
+import heroImg from "/assets/hero.png";
 import { Link } from "react-router-dom";
 import { usePuzzles } from "../utils/usePuzzles";
 import bouncingBall from "/bouncing-ball.svg";
