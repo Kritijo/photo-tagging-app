@@ -22,20 +22,14 @@ export const saveScore = async (puzzleId, name, time) => {
 export const getLeaderboard = async (puzzleId, top = 10) => {
   const leaderboardRef = collection(db, "puzzles", puzzleId, "leaderboard");
 
-   let q;
+  const baseQuery = [
+    orderBy("time", "asc"),
+    orderBy("createdAt", "asc"),
+  ];
 
-  if (top === "all") {
-    q = query(
-      leaderboardRef,
-      orderBy("time", "asc")
-    );
-  } else {
-    q = query(
-      leaderboardRef,
-      orderBy("time", "asc"),
-      fbLimit(top)
-    );
-  }
+ const q = top === "all"
+  ? query(leaderboardRef, ...baseQuery)
+  : query(leaderboardRef, ...baseQuery, fbLimit(top));
 
   const snapshot = await getDocs(q);
   return snapshot.docs.map(doc => ({

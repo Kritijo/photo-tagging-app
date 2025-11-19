@@ -55,42 +55,7 @@ function Game() {
   };
 
   return (
-    <div className="relative w-full h-screen overflow-auto">
-      <div className="sticky top-0 left-0 w-full z-40 flex flex-row items-center justify-center gap-4 p-3">
-        <StopWatch
-          counter={counter}
-          setCounter={setCounter}
-          finished={finished}
-        />
-        <Characters
-          characterOptions={puzzle.characters}
-          sprites={sprites}
-          hits={hits}
-        />
-      </div>
-      <div className="relative block mx-auto w-fit">
-        <img
-          src={puzzle.imageUrl}
-          alt={puzzle.title}
-          className="max-w-none cursor-pointer"
-          onClick={handleClick}
-        />
-        {showCharacterBox && (
-          <CharacterGuess
-            clickPosition={clickPosition}
-            characterOptions={puzzle.characters}
-            sprites={sprites}
-            hits={hits}
-            onSelect={handleSelect}
-          />
-        )}
-        <Marker
-          characterOptions={puzzle.characters}
-          hits={hits}
-          positions={puzzle.positions}
-        />
-      </div>
-      <Toaster containerClassName="!top-[90px] md:!top-[120px]" />
+    <>
       {finished && (
         <>
           <Confetti
@@ -108,7 +73,44 @@ function Game() {
           />
         </>
       )}
-    </div>
+      <div className="relative w-full h-screen overflow-auto">
+        <div className="sticky top-0 left-0 w-full z-40 flex flex-row items-center justify-center gap-4 p-3">
+          <StopWatch
+            counter={counter}
+            setCounter={setCounter}
+            finished={finished}
+          />
+          <Characters
+            characterOptions={puzzle.characters}
+            sprites={sprites}
+            hits={hits}
+          />
+        </div>
+        <Toaster containerClassName="!top-[90px] md:!top-[120px]" />
+        <div className="relative block mx-auto w-fit">
+          <img
+            src={puzzle.imageUrl}
+            alt={puzzle.title}
+            className="max-w-none cursor-pointer"
+            onClick={handleClick}
+          />
+          {showCharacterBox && (
+            <CharacterGuess
+              clickPosition={clickPosition}
+              characterOptions={puzzle.characters}
+              sprites={sprites}
+              hits={hits}
+              onSelect={handleSelect}
+            />
+          )}
+          <Marker
+            characterOptions={puzzle.characters}
+            hits={hits}
+            positions={puzzle.positions}
+          />
+        </div>
+      </div>
+    </>
   );
 }
 
