@@ -9,7 +9,7 @@ function Heading() {
     <>
       <div className="bg-gradient-to-r from-[#F8B9AB] via-[#f8e7ab] to-[#A9BCED] py-6 shadow-md">
         <h1 className="text-center text-5xl lg:text-6xl font-joti drop-shadow-lg">
-          Where's Pikachu?
+          Where's the Pokemon?
         </h1>
       </div>
     </>
@@ -96,7 +96,7 @@ function Footer() {
   return (
     <footer className="bg-gradient-to-br from-purple-100 to-purple-300 text-center p-4">
       <p className="text-lg font-josefin">
-        © {new Date().getFullYear()} Where's Pikachu?
+        © {new Date().getFullYear()} Where's the Pokemon?
       </p>
     </footer>
   );

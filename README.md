@@ -1,4 +1,4 @@
-# Photo Tagging App
+# Where's the Pokemon? (A Photo Tagging App)
 
 A fast, interactive web app where users identify characters hidden inside detailed images. Built with React and Firebase for a smooth, real-time experience.
 
@@ -41,16 +41,18 @@ npm run dev
 
 ## Project Structure
 
+```txt
 src/
 ├── components/
 ├── firebase/
-│ ├── leaderboardService.js
-│ ├── puzzlesService.js
-│ └── firebaseConfig.js
+│   ├── leaderboardService.js
+│   ├── puzzlesService.js
+│   └── firebaseConfig.js
 ├── utils/
 ├── App.jsx
 ├── main.jsx
 └── routes.jsx
+```
 
 ## Credits
 
